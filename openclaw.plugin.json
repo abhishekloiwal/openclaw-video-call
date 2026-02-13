@@ -1,0 +1,93 @@
+{
+  "id": "video-call",
+  "uiHints": {
+    "tavusApiKey": {
+      "label": "Tavus API Key",
+      "sensitive": true
+    },
+    "defaultPersonaId": {
+      "label": "Default Persona ID",
+      "placeholder": "p..."
+    },
+    "defaultReplicaId": {
+      "label": "Default Replica ID",
+      "placeholder": "r..."
+    },
+    "gatewayPublicUrl": {
+      "label": "Gateway Public URL",
+      "help": "Public URL where Tavus can reach OpenClaw's /v1/chat/completions (for BYO LLM mode). Not needed if using Tavus's own LLM.",
+      "advanced": true
+    },
+    "agentId": {
+      "label": "OpenClaw Agent ID",
+      "help": "Which OpenClaw agent to use for BYO LLM mode (default: main).",
+      "advanced": true
+    },
+    "defaults.maxCallDuration": {
+      "label": "Max Call Duration (seconds)",
+      "advanced": true
+    },
+    "defaults.enableRecording": {
+      "label": "Enable Recording",
+      "advanced": true
+    },
+    "defaults.enableClosedCaptions": {
+      "label": "Enable Closed Captions",
+      "advanced": true
+    },
+    "defaults.language": {
+      "label": "Language",
+      "advanced": true
+    },
+    "store": {
+      "label": "Conversation Log Store Path",
+      "advanced": true
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean"
+      },
+      "tavusApiKey": {
+        "type": "string"
+      },
+      "defaultPersonaId": {
+        "type": "string"
+      },
+      "defaultReplicaId": {
+        "type": "string"
+      },
+      "gatewayPublicUrl": {
+        "type": "string"
+      },
+      "agentId": {
+        "type": "string"
+      },
+      "defaults": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "maxCallDuration": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "enableRecording": {
+            "type": "boolean"
+          },
+          "enableClosedCaptions": {
+            "type": "boolean"
+          },
+          "language": {
+            "type": "string"
+          }
+        }
+      },
+      "store": {
+        "type": "string"
+      }
+    }
+  }
+}
