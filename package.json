@@ -1,5 +1,5 @@
 {
-  "name": "@openclaw/video-call",
+  "name": "@abhiloiwal/openclaw-video-call",
   "version": "0.1.0",
   "description": "OpenClaw video-call plugin via Tavus CVI",
   "type": "module",
